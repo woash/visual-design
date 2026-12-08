@@ -21,10 +21,18 @@ body {
   padding-block: clamp(16px, 2vw, 32px);
 }
 
-.top-bar p {
-  max-width: 49ch;
+.bio {
+  display: grid;
+  width: min(49ch, 100%);
+  padding-block-end: 16px;
+}
+
+.bio p {
+  grid-area: 1 / 1;
   margin: 0;
 }
+
+.bio-measure { visibility: hidden; }
 
 .bio-name {
   padding: 1px 4px;

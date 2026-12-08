@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aashita Verma — Visual Design</title>
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@400&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=89">
+  <link rel="stylesheet" href="style.css?v=90">
   <script src="domains.js?v=14" defer></script>
   <script src="projects.js?v=10" defer></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="0686be5e-f77c-465d-aa0d-601a3103e0a6"></script>
 </head>
 <body>
   <header class="top-bar">
-    <p>Hey I'm <mark class="bio-name"><span class="sr-only">Aashita</span><span data-typed-name aria-hidden="true">Aashita</span></mark>, a designer based in New York with an MFA from Parsons School of Design. I design visual systems, play with code and <span class="sr-only">love to eat tomatoes</span><span data-typed-interest aria-hidden="true">love to eat tomatoes</span>.</p>
+    <div class="bio">
+      <p>Hey I'm <mark class="bio-name"><span class="sr-only">Aashita</span><span data-typed-name aria-hidden="true">Aashita</span></mark>, a designer based in New York with an MFA from Parsons School of Design. I design visual systems, play with code and <span class="sr-only">love to eat tomatoes</span><span data-typed-interest aria-hidden="true">love to eat tomatoes</span>.</p>
+    </div>
     <nav aria-label="Portfolio links">
       <a href="https://www.linkedin.com/in/aashita-v-40983a1b1/">LinkedIn</a>
       <a href="mailto:aashitavermawork@gmail.com">Email</a>
@@ -206,9 +208,21 @@
       reset();
     }
 
-    rotateText(document.querySelector('[data-typed-name]'), ['Aashita', 'Ash'], 3200, 3200);
-    rotateText(document.querySelector('[data-typed-interest]'),
-      ['love to eat tomatoes', 'love to rock climb', 'love to write love letters'], 4700, 4200);
+    const interests = ['love to eat tomatoes', 'love to rock climb', 'love to write love letters'];
+    const bio = document.querySelector('.bio');
+    const bioText = bio.querySelector('p');
+
+    // Measure all complete variations in the same grid cell as the animated text.
+    for (const interest of interests) {
+      const measure = bioText.cloneNode(true);
+      measure.className = 'bio-measure';
+      measure.setAttribute('aria-hidden', 'true');
+      measure.querySelector('[data-typed-interest]').textContent = interest;
+      bio.append(measure);
+    }
+
+    rotateText(bioText.querySelector('[data-typed-name]'), ['Aashita', 'Ash'], 3200, 3200);
+    rotateText(bioText.querySelector('[data-typed-interest]'), interests, 4700, 4200);
   </script>
 </body>
 </html>
